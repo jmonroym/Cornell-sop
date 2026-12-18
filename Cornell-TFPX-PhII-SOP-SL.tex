@@ -1,0 +1,233 @@
+\documentclass[12pt]{cornelltfpxsop}
+\title{Stand Leveling\newline}
+\date{December 16, 2026}
+\author{Gianfranco de Castro and Jose Monroy}
+\approved{Jose Monroy}
+\usepackage{subcaption}
+
+\urldef{\scriptpath}\path{D:\PATH\TO\StandCalibration.gscript}
+
+\sopid{SL}
+\sopversion{v0}
+\sopabstract{This procedure levels the two stands in the gantry working area. A script moves the gantry camera to three points on each stand at a fixed height, and the operator adjusts the stand at each point until its surface is in focus. The script is on the gantry PC (\scriptpath). The procedure takes place in the clean room and requires one person.}
+
+\begin{document}
+
+\maketitle
+
+%------------------------------------------------------------------
+\section{Scope}
+This procedure covers both stands in the gantry working area and applies to any operator. It should be repeated whenever a stand is removed from the working area, or if any of the three screws holding its top plate or any of its three micrometers is adjusted.
+
+%------------------------------------------------------------------
+\section{Purpose}
+High-precision procedures such as Dee construction, pick and place, and module integration rely on each stand being level and at a known height. If a stand is tilted, the distance between the gantry tool and the part changes across it, which can lead to uneven epoxy or misplaced modules. Leveling the stands before these procedures ensures accurate results.
+
+%------------------------------------------------------------------
+\section{Definitions}
+
+\begin{itemize}
+    \item GScript: the scripting language used to control the gantry. The leveling script is written in it.
+    \item GScript Interpreter: the program on the gantry PC that loads and runs GScript files.
+    \item Motion Composer: Aerotech's program that shows whether each gantry axis is connected and runs the MPG program.
+    \item MPG (manual pulse generator): the handheld controller for moving the gantry by hand (Figure~\ref{fig:mpg}).
+    \item A3200 Npaq: Aerotech's box that powers and drives the gantry (Figure~\ref{fig:a3200}).
+    \item Calibration stand: one of the three supports under the top plate of each stand (Figure~\ref{fig:calibration_stand}). Its micrometer raises or lowers the plate at that point.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+        \includegraphics[height=2.2in]{img/SL_calibration_stand_front.pdf}
+        \caption{Front}
+    \end{subfigure}
+    \hspace{0.2in}
+    \begin{subfigure}[b]{0.5\textwidth}
+        \centering
+        \includegraphics[height=2.2in]{img/SL_calibration_stand_side.pdf}
+        \caption{Side}
+    \end{subfigure}
+    \caption{A single calibration stand with its micrometer.}
+    \label{fig:calibration_stand}
+\end{figure}
+
+%------------------------------------------------------------------
+\section{Responsibilities}
+Anyone who removes a stand, or adjusts its top plate screws or micrometers, is responsible for leveling it again before the gantry is used for anything else.
+
+%------------------------------------------------------------------
+\section{Equipment}
+
+\begin{itemize}
+    \item Left and right stands, each on three calibration stands (Figures~\ref{fig:left_stand} and~\ref{fig:right_stand})
+    \item MPG (Figure~\ref{fig:mpg}) and A3200 Npaq (Figure~\ref{fig:a3200})
+    \item Gantry head camera and its power source (Figures~\ref{fig:camera} and~\ref{fig:camera_power})
+    \item Gantry PC with Motion Composer, the GScript Interpreter, and the leveling script (\scriptpath)
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[height=2.1in]{img/SL_left_stand_above_no_plate.pdf}
+        \caption{Left stand with its top plate removed, showing the three calibration stands}
+        \label{fig:left_stand}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[height=2.1in]{img/SL_right_stand_above.pdf}
+        \caption{Right stand with its top plate on}
+        \label{fig:right_stand}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[height=2.1in]{img/SL_MPG_annotated.pdf}
+        \caption{MPG, with the E-stop circled}
+        \label{fig:mpg}
+    \end{subfigure}
+
+    \vspace{0.15in}
+
+    \begin{subfigure}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[height=1.5in]{img/SL_A3200_annotated.pdf}
+        \caption{A3200 Npaq, with the power switch circled}
+        \label{fig:a3200}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[height=2.1in]{img/SL_camera.pdf}
+        \caption{Gantry head camera}
+        \label{fig:camera}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[height=2.1in]{img/SL_camera_power_source.pdf}
+        \caption{Camera power source}
+        \label{fig:camera_power}
+    \end{subfigure}
+    \caption{Equipment used for stand leveling.}
+    \label{fig:equipment}
+\end{figure}
+
+%------------------------------------------------------------------
+\section{Procedure}
+
+\begin{enumerate}
+    \item Decide whether you want to calibrate one or both stands, and proceed accordingly.
+    \item Make sure that the stands you intend to calibrate are firmly secured at the three anchor points.
+    \begin{itemize}
+        \item The screws should not be adjusted during the procedure, as this may bias the calibration.
+    \end{itemize}
+    \item Turn on the A3200 Npaq using the green power switch on its front (Figure~\ref{fig:a3200}).
+    \item Turn off the emergency stop on the MPG by rotating the red E-stop button clockwise (Figure~\ref{fig:mpg}).
+    \item Turn on the camera's power source with the power switch at the bottom left. Then press the blue \textit{Output On/Off} button to make sure the voltage is on (Figure~\ref{fig:camera_power_buttons}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{img/SL_camera_power_source_buttons.pdf}
+    \caption{Camera power source. Turn on the power switch (left), then press the blue \textit{Output On/Off} button (right).}
+    \label{fig:camera_power_buttons}
+\end{figure}
+
+    \item On the gantry PC, ensure that the controller is connected in Aerotech Motion Composer. The connect button is the top button on the screen with the plus sign (Figure~\ref{fig:mc_task2}).
+    \item On the second tab (Task 2) in Motion Composer, press the green Go button to start the MPG script (Figure~\ref{fig:mc_task2}).
+    \item Then switch back to tab 1 (Task 1) and press the green Go button to enable the physical controller, the MPG (Figure~\ref{fig:mc_task1}).
+    \begin{itemize}
+        \item We won't use it, but it should be enabled to be able to press the emergency stop.
+    \end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \includegraphics[width=0.85\linewidth]{img/SL_motion_composer_task2_annotated.pdf}
+        \caption{Task 2, with the connect button (plus sign), the Task 2 tab and the green Go button circled. In this photo the MPG script is already running, so Go is grayed out and Pause and Stop are lit.}
+        \label{fig:mc_task2}
+    \end{subfigure}
+
+    \vspace{0.12in}
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \includegraphics[width=0.85\linewidth]{img/SL_motion_composer_task1_annotated.pdf}
+        \caption{Task 1, with the Task 1 tab and the green Go button circled.}
+        \label{fig:mc_task1}
+    \end{subfigure}
+    \caption{Aerotech Motion Composer.}
+    \label{fig:motion_composer}
+\end{figure}
+
+    \item Open the GScript Interpreter in non-virtual mode by pressing \textit{Nonvirtual} when it asks ``Run in Virtual Mode?'' (Figure~\ref{fig:interpreter}).
+    \item Open the \scriptpath\ file with \textit{Load Script}.
+    \item Press \textit{Run Script} and follow the system prompts.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{img/SL_gscript_interpreter_annotated.pdf}
+    \caption{GScript Interpreter, with \textit{Nonvirtual}, \textit{Load Script} and \textit{Run Script} circled.}
+    \label{fig:interpreter}
+\end{figure}
+
+    \item The script first asks whether you want to level both stands or just one, and which one. It then homes the gantry and goes through the three points on each stand you chose, starting with the left stand if you chose both. Stand 1 is the left stand and Stand 2 is the right stand. Point 1 is the front, Point 2 the middle and Point 3 the back (Figure~\ref{fig:points}). Left, right, front, middle and back are from the perspective of the operator facing the gantry working table. At each point:
+    \begin{enumerate}
+        \item The camera moves to the point and drops to the preset height, $Z = 6.8$\,mm in gantry coordinates. A popup tells you which stand and point you are at. Press \textit{Open Video}.
+        \item Adjust the micrometer of the calibration stand at that point (Figure~\ref{fig:adjusters}) until the stand surface is in focus. It is easy to tell when it is focused, because the features on the surface become sharper. Do not use the MPG to adjust the camera. The camera is set to a fixed height, so the calibration is only correct if the camera stays at that height.
+        \item Sometimes the micrometer won't adjust the height, because its mechanism is too far down to push up or down on the part above it. If this happens, use the absolute adjuster next to the micrometer to align the two, then continue with the micrometer.
+        \item Close the video window. The camera moves up and on to the next point.
+    \end{enumerate}
+    When all points are done, the script shows ``Stand leveling completed.''
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=2.9in]{img/SL_left_stand_points.pdf}
+    \caption{Left stand with its top plate removed, seen from above with the operator's side at the bottom. Each point the script visits is above one of these three calibration stands. The right stand is the mirror image, with Point 2 on its right edge.}
+    \label{fig:points}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.27\textwidth}
+        \centering
+        \includegraphics[height=2.15in]{img/SL_adjusters_front.pdf}
+        \caption{Front}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.68\textwidth}
+        \centering
+        \includegraphics[height=2.15in]{img/SL_adjusters_side.pdf}
+        \caption{Side}
+    \end{subfigure}
+    \caption{Adjusters on a calibration stand: the micrometer and the absolute adjuster next to it.}
+    \label{fig:adjusters}
+\end{figure}
+
+    \item Once the stands are aligned, you can home the gantry using Motion Composer by pressing the home button of each axis at the top left of the screen (Figure~\ref{fig:home}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.38\linewidth]{img/SL_motion_composer_home.pdf}
+    \caption{Home button of each axis in Motion Composer.}
+    \label{fig:home}
+\end{figure}
+
+    \item Close the GScript Interpreter and Motion Composer on the computer.
+    \item Turn the E-stop on by pressing the red button on the MPG.
+    \item Turn off the camera power source.
+    \item Turn off the A3200 Npaq.
+\end{enumerate}
+
+%------------------------------------------------------------------
+\section{Documentation}
+Record the following in the Cornell E-log (\url{https://www.classe.cornell.edu/elog/TFPX/}):
+\begin{itemize}
+    \item Date, start and end time, and operator name
+    \item Which stands were leveled
+    \item Any special observations, e.g.~a point that needed the absolute adjuster, or any deviation from the procedure
+\end{itemize}
+
+\end{document}
